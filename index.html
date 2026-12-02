@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jon Garino Product Portfolio</title>
+<meta name="description" content="Working product demos by Jon Garino, product leader in digital health.">
+<meta name="viewport" content="width=1280">
+<style>
+  /*
+  VOICE: spacious and quiet, the way a product launch page presents one thing at a time
+  IDEA: an Apple-style product page where each project is the product on its own screen
+  PICTURE: each demo's real screen inside a laptop frame, large and centered
+  COLOUR and TYPE: white and soft grey bands, near-black text, one blue for actions; system sans, big tight headlines
+  LAYOUT: sticky translucent nav with project links, then one centered section per project, contact at the end
+  */
+  :root{
+    --white:#FFFFFF; --grey:#F5F5F7; --ink:#1D1D1F; --muted:#6E6E73; --line:#D2D2D7;
+    --blue:#0071E3; --blue-hover:#0077ED; --link:#0066CC;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:52px}
+  body{margin:0;background:var(--white);color:var(--ink);font:17px/1.47 var(--sans);min-width:1100px;-webkit-font-smoothing:antialiased}
+  a{color:var(--link);text-decoration:none}
+
+  .preview{background:var(--grey);color:var(--muted);font-size:12px;text-align:center;padding:8px 16px;border-bottom:1px solid #E8E8ED}
+
+  nav{position:sticky;top:0;z-index:10;height:52px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+  nav .in{max-width:1240px;height:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+  .name{font-weight:600;font-size:17px;color:var(--ink)}
+  .links{display:flex;gap:24px;white-space:nowrap}
+  .links a{font-size:13px;color:var(--ink);opacity:.8;padding:6px 0;border-bottom:2px solid transparent}
+  .links a:hover{opacity:1}
+  .links a.on{opacity:1;border-bottom-color:var(--ink)}
+  .cta-nav{font-size:13px;font-weight:500;color:#fff;background:var(--ink);padding:7px 14px;border-radius:980px}
+
+  section.p{padding:84px 24px 96px;text-align:center}
+  section.p:nth-of-type(even){background:var(--grey)}
+  .kind{font-size:19px;font-weight:600;color:var(--muted);margin:0 0 8px}
+  .p h2{font-size:64px;line-height:1.06;letter-spacing:-.015em;font-weight:700;margin:0}
+  .p .line{font-size:26px;line-height:1.25;font-weight:500;color:var(--ink);margin:14px auto 0;max-width:780px;letter-spacing:-.005em}
+  .acts{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:28px}
+  .btn{display:inline-block;background:var(--blue);color:#fff;font-size:17px;font-weight:500;padding:12px 24px;border-radius:980px;transition:background .15s ease}
+  .btn:hover{background:var(--blue-hover)}
+  .btn.off{background:#E8E8ED;color:var(--muted);pointer-events:none}
+  .more{font-size:17px}
+  .more::after{content:" \203A";font-size:20px;line-height:0}
+  .more:hover{text-decoration:underline}
+  .sublinks{margin-top:14px;font-size:15px;display:flex;justify-content:center;gap:22px}
+  .sublinks a:hover{text-decoration:underline}
+
+  /* laptop */
+  .laptop{display:block;width:min(900px,100%);margin:48px auto 0;color:inherit;position:relative;transition:transform .35s ease}
+  .lid{background:#1D1D1F;border-radius:22px 22px 6px 6px;padding:16px 16px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.2)}
+  .screen{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#EDEDF0 center top/cover no-repeat}
+  .base{height:16px;margin:0 -48px;background:linear-gradient(#E3E3E6,#BDBDC2);border-radius:0 0 18px 18px;position:relative}
+  .base::before{content:"";position:absolute;left:50%;top:0;width:140px;height:6px;margin-left:-70px;background:#C9C9CE;border-radius:0 0 8px 8px}
+  .hover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,0);transition:background .25s ease}
+  .hover span{background:rgba(255,255,255,.95);color:var(--ink);font-size:17px;font-weight:600;padding:14px 24px;border-radius:980px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:scale(.96);transition:opacity .25s ease,transform .25s ease}
+  a.laptop:hover{transform:translateY(-6px)}
+  a.laptop:hover .hover{background:rgba(0,0,0,.25)}
+  a.laptop:hover .hover span{opacity:1;transform:none}
+  a.laptop:focus-visible{outline:none}
+  a.laptop:focus-visible .lid{box-shadow:0 0 0 4px var(--blue)}
+  .note{margin:26px 0 0;font-size:14px;color:var(--muted)}
+
+  .mock{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:36px 44px;background:#13263A;text-align:left}
+  .mock .hd{display:flex;justify-content:space-between;color:#cfe0ea;font-size:15px;font-weight:600;margin-bottom:6px}
+  .mock .r{display:grid;grid-template-columns:10px 1fr 110px;gap:16px;align-items:center;background:#1B3450;border-radius:10px;padding:16px 18px}
+  .mock .r i{width:10px;height:10px;border-radius:50%}
+  .mock .r u{height:9px;border-radius:5px;background:#3E5D7C}
+  .mock .r s{height:22px;border-radius:6px;background:#2A9D8F;opacity:.85}
+
+  #contact{padding:112px 24px 120px;text-align:center;background:var(--white);border-top:1px solid #E8E8ED}
+  #contact h2{font-size:56px;line-height:1.07;letter-spacing:-.015em;font-weight:700;margin:0}
+  #contact p{font-size:24px;color:var(--muted);margin:12px 0 0}
+  footer{background:var(--grey);color:var(--muted);font-size:12px;padding:20px 24px 28px;border-top:1px solid #E8E8ED}
+  footer .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:24px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.laptop,.hover,.hover span{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="name" href="#top">Jon Garino</a>
+    <div class="links" id="links"></div>
+  </div>
+</nav>
+
+<main id="top"></main>
+
+
+<footer>
+  <div class="in">
+    <span>© 2026 Jon Garino. Demos use synthetic, fictional or made-up data; cited studies and market sources are real where noted.</span>
+    <span>Built for laptop and desktop screens.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const GH = 'https://github.com/jongarino12/Product-Hub-Portfolio/tree/main/';
+  const P = [
+    { id:'orthopath', nav:'OrthoPath', name:'OrthoPath', kind:'Concept prototype',
+      line:'A patient utilization, remote monitoring and preventive care portal that streamlines the care journey between orthopedics and physical therapy.',
+      img:'assets/ortho.jpg', url:'orthopath/', same:true, path:'orthopath',
+      note:'240 synthetic patients · 3 navigators · 68 cited market sources' },
+    { id:'utilization', nav:'Patient Utilization Intelligence Hub', name:'Patient Utilization Intelligence Hub', kind:'Payer operations',
+      line:'Turns a health plan’s claims and care data into ranked work each role owns.',
+      img:'assets/ui.jpg', url:'utilization-intelligence/', same:true, path:'utilization-intelligence',
+      note:'5,000 synthetic members · 6 rules-based agents · fictional payer' },
+    { id:'bone-health', nav:'Bone Health Prototype', name:'Bone Health Prototype', kind:'Concept venture',
+      line:'Finds bone and fall risk early, and proves the change to the buyer.',
+      img:'assets/bone.jpg', url:'bone-health-venture/prototype/', same:true, path:'bone-health-venture',
+      note:'Member app and care console · 857 evidence records · synthetic members',
+      sub:[['Strategy','bone-health-venture/strategy/'],['Operations','bone-health-venture/operations/']] },
+    { id:'simpletherapy', nav:'SimpleTherapy Work Samples', name:'SimpleTherapy Work Samples', kind:'Product operations',
+      line:'Every program, one-pager and care-ops tool behind SimpleTherapy, in one hub.',
+      img:'assets/st.jpg', url:'simpletherapy-product-hub/', same:true, path:'simpletherapy-product-hub',
+      note:'13 programs · 11 one-pagers · 9 clinical and ops tools · made-up numbers' },
+    { id:'marketing-hub', nav:'Product Marketing Hub', name:'Product Marketing Hub', kind:'Product marketing',
+      line:'From research report to approved deck, with every claim cited and checked.',
+      img:'assets/pmh.jpg', url:'product-marketing-hub/', same:true, path:'product-marketing-hub',
+      note:'24 reports · 26 charts · decks and flyers for five audiences · fictional data' }
+  ];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tgt = p => p.same ? '' : ' target="_blank" rel="noreferrer"';
+  const MOCK = '<div class="mock"><div class="hd"><span>Action Center</span><span>Ranked by urgency</span></div>' +
+    [['#E4572E',82,90],['#E4572E',64,72],['#F2A541',90,58],['#F2A541',55,50],['#2A9D8F',72,38],['#2A9D8F',48,28]]
+    .map(([c,w,v]) => `<div class="r"><i style="background:${c}"></i><u style="width:${w}%"></u><s style="width:${v}%"></s></div>`).join('') + '</div>';
+
+  document.getElementById('links').innerHTML = P.map(p => `<a href="#${p.id}" data-id="${p.id}">${esc(p.nav)}</a>`).join('');
+  document.getElementById('top').innerHTML = P.map(p => {
+    const screen = `<div class="lid"><div class="screen"${p.img ? ` style="background-image:url('${p.img}')"` : ''}>${p.img ? '' : MOCK}${p.url ? '<div class="hover"><span>Click to launch the demo</span></div>' : ''}</div></div><div class="base"></div>`;
+    return `<section class="p" id="${p.id}">
+      <p class="kind">${esc(p.kind)}</p>
+      <h2>${esc(p.name)}</h2>
+      <p class="line">${esc(p.line)}</p>
+      <div class="acts">
+        ${p.url ? `<a class="btn" href="${esc(p.url)}"${tgt(p)}>Launch demo</a>` : `<span class="btn off">Demo on the GitHub site</span>`}
+        <a class="more" href="${GH}${esc(p.path)}#readme" target="_blank" rel="noreferrer">Read the case study</a>
+      </div>
+      ${p.sub ? `<div class="sublinks">${p.sub.map(([l,u]) => `<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(l)} ›</a>`).join('')}</div>` : ''}
+      ${p.url ? `<a class="laptop" href="${esc(p.url)}"${tgt(p)} aria-label="Launch ${esc(p.name)}">${screen}</a>` : `<div class="laptop">${screen}</div>`}
+      <p class="note">${esc(p.note)}</p>
+    </section>`;
+  }).join('');
+
+  const navLinks = [...document.querySelectorAll('#links a')];
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.dataset.id === e.target.id));
+  }, { rootMargin:'-45% 0px -50% 0px' });
+  document.querySelectorAll('section.p').forEach(s => io.observe(s));
+}
+</script>
+</body>
+</html>
