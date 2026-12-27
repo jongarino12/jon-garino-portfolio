@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Bone Health Prototype · Jon Garino Product Portfolio</title>
+<meta name="description" content="A bone and fall-risk telehealth concept in one place: strategy, operations and a working prototype.">
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;flex-direction:column;background:#FAFBFC;color:#4E5E69;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+  #banner{flex:none;background:#E4572E;color:#fff;font-weight:600;font-size:12.5px;text-align:center;padding:7px 12px}
+  #banner a{color:#fff;text-decoration:underline}
+  main{flex:1;position:relative;min-height:0}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#FAFBFC}
+  iframe[hidden]{display:none}
+  #load{position:absolute;inset:0;display:grid;place-items:center}
+</style>
+</head>
+<body>
+<div id="banner">Portfolio demo · Concept venture. Members and prototype figures are synthetic; cited research is real &nbsp;·&nbsp; <a href="../">Back to portfolio</a></div>
+<main id="main"><div id="load">Loading…</div></main>
+<script>
+/* One page, three parts. The address is #part/page, for example #operations/team. Each part loads the first time it is opened and keeps its place after that. */
+window.BHV = (function () {
+  var N = {strategy: 'Strategy', operations: 'Operations', prototype: 'Prototype'}, F = {}, cur = null, main = document.getElementById('main');
+  function parse() { var m = /^#(strategy|operations|prototype)(?:\/(.*))?$/.exec(location.hash); return m ? [m[1], m[2] || ''] : ['prototype', '']; }
+  function theme(f) { try { var d = f.contentDocument, t = localStorage.getItem('bh-theme') || 'light', b = d.getElementById('theme'); if (b && (d.documentElement.getAttribute('data-theme') || 'light') !== t) b.click(); } catch (e) {} }
+  function show() {
+    var p = parse(), k = p[0], f = F[k];
+    if (!f) {
+      f = F[k] = document.createElement('iframe'); f.title = 'Bone Health: ' + N[k]; f.allow = 'camera; fullscreen; clipboard-write';
+      f.src = k + '/' + (p[1] ? '#' + p[1] : ''); f.onload = function () { if (cur === k) f.contentWindow.focus(); }; main.appendChild(f);
+    } else {
+      var w = f.contentWindow; if (p[1] && w.location.hash.slice(1) !== p[1]) w.location.replace(w.location.href.split('#')[0] + '#' + p[1]);
+      if (cur !== k) theme(f);
+    }
+    cur = k; for (var x in F) F[x].hidden = x !== k;
+    f.contentWindow.focus();
+  }
+  window.addEventListener('hashchange', show); show();
+  return {
+    go: function (k, h) { location.hash = k + (h ? '/' + h : ''); },
+    at: function (k, h) { if (k === cur) history.replaceState(null, '', '#' + k + (h ? '/' + h : '')); }
+  };
+})();
+</script>
+</body>
+</html>
